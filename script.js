@@ -1,3 +1,4 @@
+const currentUser = JSON.parse(localStorage.getItem("currentUser"))
 const items = JSON.parse(localStorage.getItem("items")) || []
 let displayArea2 = document.getElementById("itemList")
 let emptyState = document.getElementById("emptyState")
@@ -5,6 +6,7 @@ let itemCount = document.getElementById("itemCount")
 let itemPercent = document.getElementById("progressText")
 let progressFill = document.getElementById("progressFill")
 let budget = 0
+document.getElementById("userName").innerHTML = currentUser.fullName
 
 
 function setBudget() {
@@ -66,7 +68,7 @@ function addItem() {
     } else {
       document.getElementById("itemName").value = ""
       document.getElementById("itemPrice").value = ""
-      items.push(itemInput)  
+      items.push(itemInput)
       localStorage.setItem("items", JSON.stringify(items))
       // console.log(items);
       show()

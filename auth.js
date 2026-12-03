@@ -1,4 +1,5 @@
 const userInfo = JSON.parse(localStorage.getItem("info")) || []
+const currentUser = JSON.parse(localStorage.getItem("currentUser"))
 
 function signUp() {
   let fullName = document.getElementById("fullName").value
@@ -34,6 +35,7 @@ function signUp() {
       userInfo.push(info)
       // console.log(userInfo);
       localStorage.setItem('info', JSON.stringify(userInfo))
+      localStorage.setItem("currentUser", JSON.stringify(info))
       window.location.href = "dashboard.html"
       // display()
       document.getElementById("fullName").value = ""
@@ -70,8 +72,9 @@ function signIn() {
 
     if (found) {
       if (found.password === password) {
+        localStorage.setItem("currentUser", JSON.stringify(found))
         setTimeout(() => {
-          window.location.href = "index.html"
+          window.location.href = "dashboard.html"
         }, 3000);
       } else {
         errorMsg.innerHTML = `Incorrect Password`
