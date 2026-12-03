@@ -1,4 +1,4 @@
-const items = []
+const items = JSON.parse(localStorage.getItem("items")) || []
 let displayArea2 = document.getElementById("itemList")
 let emptyState = document.getElementById("emptyState")
 let itemCount = document.getElementById("itemCount")
@@ -66,8 +66,9 @@ function addItem() {
     } else {
       document.getElementById("itemName").value = ""
       document.getElementById("itemPrice").value = ""
-      items.push(itemInput)
-      console.log(items);
+      items.push(itemInput)  
+      localStorage.setItem("items", JSON.stringify(items))
+      // console.log(items);
       show()
       calculateTotal()
       calculateRemaining()
@@ -148,3 +149,5 @@ function clearAll() {
     }
   }
 }
+
+show()

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | Market Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <main class="auth">
+      <!-- LEFT: brand panel -->
+      <aside class="auth-brand">
+        <a href="index.html" class="brand">
+          <span class="logo">M</span>
+          Market budget
+        </a>
+
+        <div>
+          <h1>Welcome back to your budget.</h1>
+          <p class="brand-sub">
+            Sign in to pick up your market list right where you left it.
+          </p>
+        </div>
+
+        <!-- Decorative only -->
+        <div class="auth-preview" aria-hidden="true">
+          <div class="preview-top">
+            <span>Spending progress</span>
+            <span>62%</span>
+          </div>
+          <div class="preview-track">
+            <div class="preview-fill"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: form -->
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h2>Sign in</h2>
+          <p class="auth-sub">Enter your details to continue.</p>
+
+          <div class="auth-fields">
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <p id="errorMsg" class="error" aria-live="polite"></p>
+
+          <button
+            id="signinBtn"
+            class="btn"
+            type="button"              
+            onclick="signIn()"
+          >
+            Sign in
+          </button>
+
+          <p class="auth-switch">
+            Don't have an account? <a href="signup.html">Sign up</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

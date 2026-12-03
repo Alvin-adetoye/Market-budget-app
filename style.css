@@ -82,7 +82,7 @@ ul {
 }
 
 .nav-links a {
-  color: var(--muted);
+  color: var(--muted); 
   font-size: 15px;
   transition: color 0.2s;
 }
