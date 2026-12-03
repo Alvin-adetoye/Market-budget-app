@@ -34,7 +34,7 @@ function signUp() {
       userInfo.push(info)
       // console.log(userInfo);
       localStorage.setItem('info', JSON.stringify(userInfo))
-      window.location.href = "index.html"
+      window.location.href = "dashboard.html"
       // display()
       document.getElementById("fullName").value = ""
       document.getElementById("email").value = ""
@@ -71,7 +71,7 @@ function signIn() {
     if (found) {
       if (found.password === password) {
         setTimeout(() => {
-          window.location.href = "index.html"
+          window.location.href = "dashboard.html"
         }, 3000);
       } else {
         errorMsg.innerHTML = `Incorrect Password`
