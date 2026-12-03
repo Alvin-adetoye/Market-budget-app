@@ -3,153 +3,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Market Budget</title>
+    <title>Sign up | Market Budget</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
   </head>
-  <body id="top">
-    <nav class="nav">
-      <div class="nav-inner">
-        <a href="#top" class="brand">
+  <body>
+    <main class="auth">
+      <!-- LEFT: brand panel -->
+      <aside class="auth-brand">
+        <a href="index.html" class="brand">
           <span class="logo">M</span>
           Market budget
         </a>
 
-        <ul class="nav-links">
-          <li><a href="#top">Home</a></li>
-          <li><a href="#budget">Budget</a></li>
-          <li><a href="#list">My list</a></li>
-        </ul>
-
-        <a href="#budget" class="nav-cta">Start budget</a>
-      </div>
-    </nav>
-
-    <header class="hero" id="budget">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <h1>Plan your market trip before you spend.</h1>
-          <p class="hero-sub">
-            Set your budget, add what you want to buy, and watch your balance in
-            real time.
+        <div>
+          <h1>Shop smart. Stay in budget.</h1>
+          <p class="brand-sub">
+            Create your account and plan every market trip before you spend a
+            naira.
           </p>
-
-          <div class="budget-form">
-            <label for="budgetInput"
-              >How much are you spending today? (₦)</label
-            >
-            <div class="budget-row">
-              <input
-                type="number"
-                id="budgetInput"
-                placeholder="20000"
-                min="0"
-              />
-              <button
-                id="setBudgetBtn"
-                class="btn btn-lime"
-                onclick="setBudget()"
-              >
-                Set budget
-              </button>
-            </div>
-          </div>
         </div>
 
-        <div class="balance-card" id="remainingCard">
-          <div class="balance-status" aria-live="polite">
-            <span class="status status-reached">
-              <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Budget
-              reached
-            </span>
-            <span class="status status-over">
-              <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
-              Over budget
-            </span>
-          </div>
-          <p class="balance-label" id="remainingLabel">Remaining</p>
-          <p class="balance-amount" id="remainingAmount">₦0</p>
-
-          <div class="progress-top">
+        <!-- Decorative only -->
+        <div class="auth-preview" aria-hidden="true">
+          <div class="preview-top">
             <span>Spending progress</span>
-            <span id="progressText">0%</span>
+            <span>62%</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-
-          <div class="balance-split">
-            <div>
-              <p class="split-label">Budget</p>
-              <p class="split-value" id="totalBudget">₦0</p>
-            </div>
-            <div>
-              <p class="split-label">Spent</p>
-              <p class="split-value" id="totalSpent">₦0</p>
-            </div>
+          <div class="preview-track">
+            <div class="preview-fill"></div>
           </div>
         </div>
-      </div>
-    </header>
+      </aside>
 
-    <main class="section" id="list">
-      <div class="section-inner">
-        <div class="section-head">
-          <h2>Your shopping list</h2>
-          <p>
-            Add each item with its price. Going over budget is allowed, you'll
-            just see it in red.
+      <!-- RIGHT: form -->
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h2>Create your account</h2>
+          <p class="auth-sub">It only takes a minute.</p>
+
+          <div class="auth-fields">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input
+                type="text"
+                id="fullName"
+                placeholder="Your full name"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+              />
+            </div>
+          </div>
+
+          <p id="errorMsg" class="error" aria-live="polite"></p>
+
+          <button id="signupBtn" class="btn" type="button" onclick="signUp()">
+            Sign up
+          </button>
+
+          <p class="auth-switch">
+            Already have an account? <a href="signin.html">Sign in</a>
           </p>
         </div>
-
-        <div class="list-layout">
-          <div class="add-card">
-            <h3>Add item</h3>
-
-            <label for="itemName">Item name</label>
-            <input type="text" id="itemName" placeholder="Tomatoes" />
-
-            <label for="itemPrice">Price (₦)</label>
-            <input type="number" id="itemPrice" placeholder="3500" min="0" />
-
-            <p id="errorMsg" class="error"></p>
-
-            <button id="addItemBtn" class="btn btn-lime" onclick="addItem()">
-              Add item
-            </button>
-          </div>
-
-          <div class="items-card">
-            <div class="list-top">
-              <h3 id="itemCount">Items (0)</h3>
-              <button id="clearAllBtn" class="btn-clear" onclick="clearAll()">
-                Clear all
-              </button>
-            </div>
-
-            <p id="emptyState" class="empty">
-              Your list is empty. Add your first item to get started.
-            </p>
-
-            <div id="itemList"></div>
-          </div>
-        </div>
-      </div>
+      </section>
+      <div id="display"></div>
     </main>
 
-    <footer class="footer">
-      <p>Market budget. Plan before you shop.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <script src="auth.js"></script>
   </body>
 </html>
