@@ -71,7 +71,7 @@ function signIn() {
     if (found) {
       if (found.password === password) {
         setTimeout(() => {
-          window.location.href = "dashboard.html"
+          window.location.href = "index.html"
         }, 3000);
       } else {
         errorMsg.innerHTML = `Incorrect Password`
