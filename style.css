@@ -1,13 +1,13 @@
 :root {
-  --bg: #0c1a16; 
-  --surface: #13261f; 
-  --surface-2: #1a3329; 
+  --bg: #0c1a16;
+  --surface: #13261f;
+  --surface-2: #1a3329;
   --border: #254638;
   --text: #eef6f2;
   --muted: #8fa89e;
-  --lime: #c6f35e; 
-  --lime-dark: #0c1a16; 
-  --coral: #ff6b57; 
+  --lime: #c6f35e;
+  --lime-dark: #0c1a16;
+  --coral: #ff6b57;
 }
 
 * {
@@ -82,7 +82,7 @@ ul {
 }
 
 .nav-links a {
-  color: var(--muted); 
+  color: var(--muted);
   font-size: 15px;
   transition: color 0.2s;
 }
@@ -131,6 +131,63 @@ ul {
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -1.5px;
+}
+
+/* ---------- Greeting ---------- */
+.greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 20px;
+  padding: 8px 16px 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--muted);
+  animation: fadeUp 0.6s ease both;
+}
+
+/* Small glowing lime dot before the text */
+.greeting::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgba(198, 243, 94, 0.55);
+  animation: dotPulse 2s ease-out infinite;
+}
+
+@keyframes dotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 243, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(198, 243, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 243, 94, 0);
+  }
+}
+
+.greeting-name {
+  color: var(--lime);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero-sub {
@@ -294,7 +351,6 @@ input:focus {
   font-size: 13px;
   opacity: 0.7;
 }
-
 
 .status {
   display: none;
@@ -529,6 +585,10 @@ input:focus {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .greeting {
+    animation: none;
   }
   .balance-card,
   .progress-fill {
